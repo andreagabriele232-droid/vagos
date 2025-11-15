@@ -115,7 +115,7 @@ export class VagosBot {
       console.log(`✅ Ruolo ${ROLE_NAME} assegnato a ${member.user.tag}`);
 
       // Invia messaggio di conferma pubblico nel canale
-      if (reaction.message.channel.isTextBased()) {
+      if (reaction.message.channel.isTextBased() && 'send' in reaction.message.channel) {
         await reaction.message.channel.send(
           `✅ ${member.user}, ti è stato assegnato il ruolo **${ROLE_NAME}**!`
         );
