@@ -83,4 +83,9 @@ app.use((req, res, next) => {
   // Avvia il bot Discord
   const vagosBot = new VagosBot();
   await vagosBot.start();
+
+  // Avvia il sistema di backup automatico
+  const { BackupSystem } = await import('./backup-system');
+  const backupSystem = new BackupSystem();
+  await backupSystem.start();
 })();
